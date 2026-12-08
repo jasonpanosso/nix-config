@@ -37,7 +37,7 @@ permissions:
 
 env:
   # renovate: datasource=github-releases depName=renovatebot/renovate
-  PINNED_RENOVATE_VERSION: 45.3.2
+  PINNED_RENOVATE_VERSION: 45.15.3
 
 jobs:
   main:
