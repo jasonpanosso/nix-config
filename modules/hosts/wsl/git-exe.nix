@@ -30,6 +30,8 @@
         args=()
         for a in "$@"; do
           case "$a" in
+            # git-lfs.exe reads /dev/null as a repo-relative dir and installs hooks there
+            core.hooksPath=/dev/null) args+=('core.hooksPath=\\.\NUL') ;;
             /mnt/[a-z]/*) args+=("$(/sbin/wslpath -w "$a")") ;;
             --*=/mnt/[a-z]/*) args+=("''${a%%=*}=$(/sbin/wslpath -w "''${a#*=}")") ;;
             *) args+=("$a") ;;
